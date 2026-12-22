@@ -1,20 +1,37 @@
-<<<<<<< HEAD
-# React + Vite
+# Renusagar MIS Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interactive analytics dashboard for exploring thermal power plant coal MIS efficiency metrics (turbine-generator heat rate, boiler efficiency, seasonal trends, and spare-boiler comparisons).
 
-Currently, two official plugins are available:
+**Live Demo:** https://renusagar-mis-dashboard.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Overview & Efficiency Ranking:** Compares 3-year average Plant Heat Rate, Turbine Heat Rate, and Boiler Efficiency across 10 TG–Boiler combinations (`TG#1`–`TG#10`), plus monthly Plant HR vs. ambient temperature trends.
+- **Seasonal Analysis:** Breaks down seasonal heat-rate variations (Winter, Spring, Summer, Monsoon) across the fleet and per TG–Boiler pairing.
+- **Spare & Cross-Boiler Analysis:** Compares 17 spare-boiler (`Blr#Spr`) events against designated-boiler baselines and estimates all 100 TG × Boiler cross-pairings using `Plant HR = Turbine HR / (Boiler Efficiency / 100)`.
+- **Offline ML Findings View:** Displays precomputed feature-importance and 5-fold cross-validation model comparison summaries from offline analysis.
+- **Client-Side Excel Upload:** Accepts monthly `.xlsx`/`.xls` MIS workbooks in the browser to recompute efficiency rankings and seasonal tables.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React 19 + Vite
+- Recharts (bar charts, dual-axis line charts)
+- SheetJS (`xlsx`) for client-side workbook parsing
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-=======
-# renusagar-mis-dashboard
->>>>>>> 3019a7208a5c7f9c5e16e9f28ec6fd97be875dd4
+## Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+npm run preview
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
